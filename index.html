@@ -47,13 +47,13 @@
     .stage.s2 .bot .eyes-glow { opacity: 1; }
     .stage.s3 .bot .eyes-glow { animation: talk .38s ease-in-out infinite alternate; }
     @keyframes talk { from { opacity: .55; } to { opacity: 1; } }
-    .say { position: relative; flex: 1; margin-bottom: 120px; background: #050a14; border: 1px solid var(--accent-dim); border-radius: 12px; padding: 0.9rem 1.05rem; font-size: 1rem; color: #e8f0ff; min-height: 3.2rem;
+    .stage .say { position: relative; flex: 1; margin-bottom: 120px; background: #050a14; border: 1px solid var(--accent-dim); border-radius: 12px; padding: 0.9rem 1.05rem; font-size: 1rem; color: #e8f0ff; min-height: 3.2rem;
            opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
-    .say::before { content: ""; position: absolute; left: -7px; bottom: 18px; width: 12px; height: 12px; background: #050a14; border-left: 1px solid var(--accent-dim); border-bottom: 1px solid var(--accent-dim); transform: rotate(45deg); }
+    .stage .say::before { content: ""; position: absolute; left: -7px; bottom: 18px; width: 12px; height: 12px; background: #050a14; border-left: 1px solid var(--accent-dim); border-bottom: 1px solid var(--accent-dim); transform: rotate(45deg); }
     .stage.s3 .say { opacity: 1; transform: none; }
     .shelf { height: 2px; background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent); margin-top: -2px; }
-    @media (max-width: 480px) { .bot { width: 130px; } .say { margin-bottom: 84px; font-size: 0.92rem; } }
-    @media (prefers-reduced-motion: reduce) { .notif, .say, .bot .head { transition: none; } .stage.s3 .bot .eyes-glow { animation: none; } }
+    @media (max-width: 480px) { .bot { width: 130px; } .stage .say { margin-bottom: 84px; font-size: 0.92rem; } }
+    @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot .head { transition: none; } .stage.s3 .bot .eyes-glow { animation: none; } }
 
     /* Two houses: the tablet vs the character */
     .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
