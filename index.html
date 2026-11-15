@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Bench 42 — A house that comes alive</title>
   <meta name="description" content="You built something beautiful. Bench 42 solutions bring the character you built to life with motion, light and sound, and turn your smart home's notifications into skits. Home Assistant ready.">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap&text=BENCH%2042" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
     .hero { padding: 6rem 0 5rem; }
@@ -20,7 +20,7 @@
     nav a { white-space: nowrap; }
     @media (max-width: 640px) { nav a.opt { display: none; } }
     .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.5rem 0 1.9rem; }
-    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
     .chip svg, .way-ico svg { width: 15px; height: 15px; flex-shrink: 0; }
     .notif .phn { display: none; } .notif.phone .phn { display: inline; } .notif.phone .bell { display: none; }
     .notif.phone .ico { animation: tap 1.2s ease-out 1; }
@@ -58,7 +58,7 @@
     /* Two houses: the tablet vs the character */
     .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .house { border: 1.5px solid var(--line); padding: 1.75rem; }
-    .house .who { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; margin-bottom: 1.25rem; color: #666; }
+    .house .who { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; margin-bottom: 1.25rem; color: #666; }
     .house.alive .who { color: var(--accent); }
     .tablet { background: #0d0d0d; border: 1px solid #222; border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.9rem; color: #777; }
     .tablet b { display: block; color: #999; font-weight: 600; margin-bottom: 0.15rem; }
@@ -75,21 +75,21 @@
 
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; counter-reset: s; }
     .steps div { counter-increment: s; }
-    .steps div::before { content: counter(s); display: block; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .steps div::before { content: counter(s); display: block; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
     .steps h3 { font-size: 1rem; margin-bottom: 0.35rem; }
     .steps p { color: var(--muted); font-size: 0.92rem; }
 
     .char-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
-    .char-card .board { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.6rem; }
+    .char-card .board { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.6rem; }
     .char-card p { flex: 1; }
-    .char-card .go { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; color: var(--accent); margin-top: 1.25rem; }
+    .char-card .go { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; color: var(--accent); margin-top: 1.25rem; }
     a.char-card:hover { background: #050a14; }
     .char-card.later { opacity: 0.55; }
 
     .script { border: 1.5px solid var(--accent-dim); background: #03060c; padding: 1.75rem; max-width: 640px; }
-    .script .cue { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 0.14em; color: #8a8a8a; border: 1px solid #222; display: inline-block; padding: 0.35rem 0.7rem; margin-bottom: 1.25rem; }
+    .script .cue { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.68rem; letter-spacing: 0.14em; color: #8a8a8a; border: 1px solid #222; display: inline-block; padding: 0.35rem 0.7rem; margin-bottom: 1.25rem; }
     .script .line { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; padding: 0.35rem 0; }
-    .script .who { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); padding-top: 0.2rem; }
+    .script .who { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); padding-top: 0.2rem; }
     .script .say { color: #e8f0ff; }
     .script .say.chirp { color: #9cc6ff; font-style: italic; }
     .script .stage { color: #6f8fbf; font-style: italic; padding: 0.5rem 0 0; }
