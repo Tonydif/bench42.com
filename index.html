@@ -7,6 +7,13 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Bench 42 — A house that comes alive</title>
   <meta name="description" content="You built something beautiful. Bench 42 solutions bring the character you built to life with motion, light and sound, and turn your smart home's notifications into skits. Home Assistant ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bench42.com/">
+  <meta property="og:title" content="Bench 42 — You built something beautiful. Now bring it to life.">
+  <meta property="og:description" content="Animatronic controllers for the characters you print and build: motion, light and sound, controlled from your phone or cued by Home Assistant.">
+  <meta property="og:image" content="https://bench42.com/img/og-card.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap&text=BENCH%2042" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
@@ -29,7 +36,10 @@
     .way-ico svg { width: 18px; height: 18px; }
     .pillars .card { position: relative; }
     .way-img { position: absolute; top: 10px; right: 8px; width: 140px; height: auto; pointer-events: none; }
-    @media (max-width: 520px) { .way-img { width: 120px; } }
+    .way-img.tall { width: 46px; top: 14px; right: 18px; }
+    @media (max-width: 520px) { .way-img { width: 120px; } .way-img.tall { width: 40px; } }
+    .mood { margin: 1.5rem 0 2rem; } .mood img { display: block; width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 45%; border-radius: 14px; border: 1px solid #1f1f1f; }
+    .mood figcaption { font-size: 0.75rem; color: #555; margin-top: 0.45rem; }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
     .stage { position: relative; max-width: 440px; width: 100%; justify-self: center; }
     .notif { display: flex; gap: 0.8rem; align-items: center; background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 0.75rem 1rem; max-width: 300px; margin-left: auto; box-shadow: 0 8px 24px rgba(0,0,0,.6);
@@ -41,22 +51,21 @@
     .notif .when { margin-left: auto; font-size: 0.7rem; color: #555; align-self: flex-start; }
     .stage.s1 .notif { opacity: 1; transform: none; }
     .perf { display: flex; align-items: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
-    .bot { width: 190px; flex-shrink: 0; overflow: visible; }
-    .bot .head { transform-origin: 120px 160px; transform-box: view-box; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
-    .stage.s2 .bot .head { transform: rotate(-7deg); }
-    .bot .eyeL, .bot .eyeR, .bot .ant { fill: #123a72; transition: fill .3s; }
-    .stage.s2 .bot .eyeL, .stage.s2 .bot .eyeR, .stage.s2 .bot .ant { fill: #6fb0ff; }
-    .bot .eyes-glow { opacity: 0; transition: opacity .3s; }
-    .stage.s2 .bot .eyes-glow { opacity: 1; }
-    .stage.s3 .bot .eyes-glow { animation: talk .38s ease-in-out infinite alternate; }
+    .bot { position: relative; width: 210px; flex-shrink: 0; transform-origin: 50% 90%; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+    .bot img { display: block; width: 100%; height: auto; }
+    .stage.s2 .bot { transform: rotate(-4deg); }
+    .bot .eg { position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(140,195,255,.95) 0%, rgba(58,142,255,.55) 45%, rgba(58,142,255,0) 72%); opacity: 0; transition: opacity .3s; mix-blend-mode: screen; pointer-events: none; }
+    .bot .eg.l { left: 41.4%; top: 29.5%; } .bot .eg.r { left: 58.8%; top: 36.7%; }
+    .stage.s2 .bot .eg { opacity: 1; }
+    .stage.s3 .bot .eg { animation: talk .38s ease-in-out infinite alternate; }
     @keyframes talk { from { opacity: .55; } to { opacity: 1; } }
     .stage .say { position: relative; flex: 1; margin-bottom: 120px; background: #050a14; border: 1px solid var(--accent-dim); border-radius: 12px; padding: 0.9rem 1.05rem; font-size: 1rem; color: #e8f0ff; min-height: 3.2rem;
            opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
     .stage .say::before { content: ""; position: absolute; left: -7px; bottom: 18px; width: 12px; height: 12px; background: #050a14; border-left: 1px solid var(--accent-dim); border-bottom: 1px solid var(--accent-dim); transform: rotate(45deg); }
     .stage.s3 .say { opacity: 1; transform: none; }
     .shelf { height: 2px; background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent); margin-top: -2px; }
-    @media (max-width: 480px) { .bot { width: 130px; } .stage .say { margin-bottom: 84px; font-size: 0.92rem; } }
-    @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot .head { transition: none; } .stage.s3 .bot .eyes-glow { animation: none; } }
+    @media (max-width: 480px) { .bot { width: 140px; } .stage .say { margin-bottom: 84px; font-size: 0.92rem; } }
+    @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot { transition: none; } .stage.s3 .bot .eg { animation: none; } }
 
     /* Two houses: the tablet vs the character */
     .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
@@ -151,24 +160,7 @@
         <span class="when">now</span>
       </div>
       <div class="perf" aria-hidden="true">
-        <svg class="bot" viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="layers" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#191919"/><rect y="3" width="6" height="1" fill="#0e0e0e"/></pattern>
-            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <rect x="62" y="168" width="116" height="80" rx="20" fill="url(#layers)" stroke="#333" stroke-width="2"/>
-          <rect x="104" y="150" width="32" height="22" rx="6" fill="#161616" stroke="#333" stroke-width="2"/>
-          <circle cx="120" cy="206" r="7" fill="#0b1f3d" stroke="#1a3a6a" stroke-width="2"/>
-          <g class="head">
-            <line x1="120" y1="34" x2="120" y2="14" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/>
-            <circle class="ant" cx="120" cy="11" r="6"/>
-            <rect x="34" y="32" width="172" height="122" rx="30" fill="url(#layers)" stroke="#383838" stroke-width="2"/>
-            <rect x="58" y="62" width="124" height="58" rx="24" fill="#05080f" stroke="#1a3a6a" stroke-width="2"/>
-            <g class="eyes-glow" filter="url(#glow)"><circle cx="98" cy="91" r="14" fill="#3A8EFF"/><circle cx="142" cy="91" r="14" fill="#3A8EFF"/></g>
-            <circle class="eyeL" cx="98" cy="91" r="11"/>
-            <circle class="eyeR" cx="142" cy="91" r="11"/>
-          </g>
-        </svg>
+        <div class="bot"><img src="img/hero-robot.webp" alt="" width="760" height="667"><span class="eg l"></span><span class="eg r"></span></div>
         <p class="say" id="say">“Someone is at the door. They seem friendly.”</p>
       </div>
       <div class="shelf"></div>
@@ -231,6 +223,7 @@
   <div class="container">
     <p class="label">Turn every notification into a skit</p>
     <h2>Your house sends alerts. Your characters put on a show.</h2>
+    <figure class="mood"><img src="img/shelf-scene.webp" alt="Concept illustration: small printed characters on a living-room bookshelf at dusk, one with glowing eyes" width="1600" height="900" loading="lazy"><figcaption>Concept illustration.</figcaption></figure>
     <div class="script">
       <span class="cue">CUE · GARAGE DOOR OPEN 47 MIN</span>
       <div class="line"><span class="who">THE ONE ON THE BOOKSHELF</span><span class="say">The garage door is open.</span></div>
@@ -275,6 +268,7 @@
     <div class="pillars">
       <div class="card">
         <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+        <img class="way-img" src="img/servo.webp" alt="A small hobby servo with its plug" width="700" height="387" loading="lazy">
         <p class="num">01 · BUILT IN</p>
         <h3>Motion, light and sound</h3>
         <p>Servos, glowing eyes and a speaker, all driven from one plug-in solution. Every connection plugs in, and dedicated power keeps every move smooth.</p>
@@ -282,7 +276,7 @@
       </div>
       <div class="card">
         <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-        <img class="way-img" src="img/phone-controls.webp" alt="A phone showing sliders for tilt, pan, lights and sound" width="900" height="506" loading="lazy">
+        <img class="way-img" src="img/phone-controls.webp" alt="A phone showing sliders for tilt, pan, lights and sound" width="900" height="412" loading="lazy">
         <p class="num">02 · IN YOUR HAND</p>
         <h3>Control it from your phone</h3>
         <p>Your character has its own web page. Open it on your phone to say hello, move each servo, play sounds, and set the lights and volume. No app to install, no account to create.</p>
@@ -290,6 +284,7 @@
       </div>
       <div class="card">
         <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+        <img class="way-img tall" src="img/doorbell.webp" alt="A smart video doorbell" width="300" height="759" loading="lazy">
         <p class="num">03 · IN YOUR HOUSE</p>
         <h3>Home Assistant skits</h3>
         <p>Connect Home Assistant and every notification becomes a cue: doorbell, laundry, garage, goodnight. Give your characters voices and they perform together.</p>
