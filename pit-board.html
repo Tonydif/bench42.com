@@ -17,6 +17,9 @@
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
     .two h3 { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; color: #777; margin-bottom: 0.75rem; text-transform: uppercase; }
     @media (max-width: 800px) { .hero-grid, .two { grid-template-columns: 1fr; gap: 2rem; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
+    .chip svg { width: 15px; height: 15px; flex-shrink: 0; }
     .levels { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .levels th, .levels td { text-align: left; padding: 1rem 0.75rem; border-bottom: 1px solid #111; vertical-align: top; }
     .levels thead th { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; letter-spacing: 0.16em; color: #777; font-weight: 400; text-transform: uppercase; border-bottom: 1px solid #222; }
@@ -66,7 +69,12 @@
       <h1>Bench 42 for Pit</h1>
       <p class="lead">It turns. It glows. It chirps at the house's news like it's opening night. Head, neck, hip and arm motion, glowing eyes and sound in one compact solution, assembled, flashed and tested by hand. Every connection plugs in. Build it once, enjoy it every day.</p>
       <div>
-        <span class="tag">4 servos + 2 spare</span><span class="tag">Glowing eyes</span><span class="tag">Sound</span><span class="tag">Plugs in clean</span><span class="tag">Home Assistant ready</span>
+        <span class="tag">4 servos + 2 spare</span><span class="tag">7-LED glowing eyes</span><span class="tag">Plugs in clean</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos · Lights · Sound</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
       </div>
       <p class="price">$119</p>
       <p class="price-note">Assembled and tested · ships from Florida · US only for now</p>
@@ -106,7 +114,7 @@
       </thead>
       <tbody>
         <tr>
-          <th>1 · Standalone<small>Your Pit moves, glows and chirps, controlled from its own web page.</small></th>
+          <th>1 · Phone<small>Your Pit moves, glows and chirps, controlled from its own web page on your phone. No app, no account.</small></th>
           <td data-label="Difficulty"><span class="dots">●<span>●●</span></span><em>Easy</em></td>
           <td data-label="What you'll need">12 V power supply, servos, a 7-LED light jewel, a speaker, a microSD card with your sounds, and a phone or computer on your Wi-Fi.</td>
           <td data-label="Skills it uses">Plugging in connectors, copying files to a microSD card, joining Wi-Fi.</td>

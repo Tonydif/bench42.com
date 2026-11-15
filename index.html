@@ -16,6 +16,17 @@
 
     /* Hero stage: a notification arrives, the character performs it */
     .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .hero h1 .alive { color: var(--accent); }
+    nav a { white-space: nowrap; }
+    @media (max-width: 640px) { nav a.opt { display: none; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.5rem 0 1.9rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
+    .chip svg, .way-ico svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .notif .phn { display: none; } .notif.phone .phn { display: inline; } .notif.phone .bell { display: none; }
+    .notif.phone .ico { animation: tap 1.2s ease-out 1; }
+    @keyframes tap { 0% { box-shadow: 0 0 0 0 rgba(58,142,255,.7); } 100% { box-shadow: 0 0 0 14px rgba(58,142,255,0); } }
+    .way-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #050a14; border: 1px solid var(--accent-dim); margin-bottom: 0.9rem; }
+    .way-ico svg { width: 18px; height: 18px; }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
     .stage { position: relative; max-width: 440px; width: 100%; justify-self: center; }
     .notif { display: flex; gap: 0.8rem; align-items: center; background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 0.75rem 1rem; max-width: 300px; margin-left: auto; box-shadow: 0 8px 24px rgba(0,0,0,.6);
@@ -106,6 +117,8 @@
     </a>
     <nav>
       <a href="#characters">Characters</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#skits" class="opt">Skits</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -115,17 +128,22 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-    <p class="label">A house that comes alive</p>
-    <h1>You built something beautiful.<br><span class="still">Why is it just sitting there?</span></h1>
-    <p class="lead">Bench 42 solutions bring the character you built to life with motion, light and sound. Connect your smart home, and every notification becomes a skit: your character turns, lights up and performs the news.</p>
+    <p class="label">Animatronic controllers for the characters you print&nbsp;and&nbsp;build</p>
+    <h1>You built something beautiful.<br><span class="alive">Now bring it to life.</span></h1>
+    <p class="lead">One plug-in solution for motion, light and sound. Tap it from your phone, or let Home Assistant cue it: the doorbell rings, your character turns and tells you who's there.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos · Lights · Sound</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
+    </div>
     <div class="ctas">
       <a href="#characters" class="btn solid">FIND YOUR CHARACTER</a>
       <a href="mailto:info@bench42.com?subject=Notify%20me%20when%20Bench%2042%20launches" class="btn">NOTIFY ME AT LAUNCH</a>
     </div>
     </div>
-    <div class="stage s1 s2 s3" id="stage" role="img" aria-label="Illustration: a smart-home notification arrives, and a 3D-printed character on a shelf lights up and announces it out loud.">
-      <div class="notif" aria-hidden="true">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+    <div class="stage s1 s2 s3" id="stage" role="img" aria-label="Illustration: a phone tap or a smart-home notification arrives, and a 3D-printed character on a shelf lights up and performs it out loud.">
+      <div class="notif" id="notif" aria-hidden="true">
+        <span class="ico"><svg class="bell" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><svg class="phn" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
         <span><span class="t" id="nT">Front door</span><br><span class="m" id="nM">Someone is here</span></span>
         <span class="when">now</span>
       </div>
@@ -158,14 +176,17 @@
 (function () {
   var st = document.getElementById('stage'); if (!st) return;
   var S = [
+    ['Your phone', 'Tapped: Say hello', '“Hello. I was not asleep. I was resting my eyes.”', 1],
     ['Front door', 'Someone is here', '“Someone is at the door. They seem friendly.”'],
     ['Laundry', 'Dryer cycle complete', '“The laundry is done. It has been done for some time.”'],
+    ['Your phone', 'Tapped: Look left', '“Looking left. Nothing there. As expected.”', 1],
     ['Garage', 'Open for 47 minutes', '“The garage has been open for forty-seven minutes. I have stopped counting.”'],
     ['Goodnight', 'All doors locked', '“Goodnight. The doors are locked. I checked twice.”']
   ], i = 0;
-  var nT = document.getElementById('nT'), nM = document.getElementById('nM'), say = document.getElementById('say');
+  var nT = document.getElementById('nT'), nM = document.getElementById('nM'), say = document.getElementById('say'), nf = document.getElementById('notif');
   function play() {
     var s = S[i]; nT.textContent = s[0]; nM.textContent = s[1]; say.textContent = s[2];
+    nf.className = s[3] ? 'notif phone' : 'notif';
     st.className = 'stage';
     setTimeout(function () { st.className = 'stage s1'; }, 150);
     setTimeout(function () { st.className = 'stage s1 s2'; }, 950);
@@ -203,7 +224,7 @@
 </section>
 
 <!-- SKIT -->
-<section>
+<section id="skits">
   <div class="container">
     <p class="label">Turn every notification into a skit</p>
     <h2>Your house sends alerts. Your characters put on a show.</h2>
@@ -246,39 +267,36 @@
 
 <section>
   <div class="container">
-    <p class="label">What it does</p>
-    <h2>From shelf to cast member.</h2>
+    <p class="label">Three ways it comes alive</p>
+    <h2>Built in. In your hand. In your house.</h2>
     <div class="pillars">
       <div class="card">
-        <p class="num">01 · ALIVE</p>
+        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+        <p class="num">01 · BUILT IN</p>
         <h3>Motion, light and sound</h3>
-        <p>Head turns, glowing eyes, its own sounds. Out of the box, no smart home needed.</p>
-        <p class="moment">Press “Say hello.” It looks up.</p>
-      </div>
-      <div class="card">
-        <p class="num">02 · CONNECTED</p>
-        <h3>Your home's news, in person</h3>
-        <p>Home Assistant ready. Laundry, doorbell, garage, goodnight: your character delivers it.</p>
-        <p class="moment">“Someone is at the door. They seem friendly.”</p>
-      </div>
-      <div class="card">
-        <p class="num">03 · PERFORMING</p>
-        <h3>Voices and skits</h3>
-        <p>Give it a voice and let your characters perform together. Share skits with other builders in the Skit Library.</p>
-        <p class="moment">“The garage has been open for forty-seven minutes. I have stopped counting.”</p>
-      </div>
-      <div class="card">
-        <p class="num">04 · BUILT TO PERFORM</p>
-        <h3>Build it once</h3>
-        <p>One board, and every connection plugs in: power, servos, light and speaker. Dedicated power keeps every move smooth. Tested by hand before it ships.</p>
+        <p>Servos, glowing eyes and a speaker, all driven from one plug-in solution. Every connection plugs in, and dedicated power keeps every move smooth.</p>
         <p class="moment">Build it once. Enjoy it every day.</p>
+      </div>
+      <div class="card">
+        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <p class="num">02 · IN YOUR HAND</p>
+        <h3>Control it from your phone</h3>
+        <p>Your character has its own web page. Open it on your phone to say hello, play sounds, and set the lights and volume. No app to install, no account to create.</p>
+        <p class="moment">Tap “Say hello.” It looks up.</p>
+      </div>
+      <div class="card">
+        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+        <p class="num">03 · IN YOUR HOUSE</p>
+        <h3>Home Assistant skits</h3>
+        <p>Connect Home Assistant and every notification becomes a cue: doorbell, laundry, garage, goodnight. Give your characters voices and they perform together.</p>
+        <p class="moment">“Someone is at the door. They seem friendly.”</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section>
+<section id="how">
   <div class="container">
     <p class="label">How it works</p>
     <h2>Four steps to a house that comes alive.</h2>
