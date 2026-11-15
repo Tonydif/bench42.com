@@ -27,6 +27,9 @@
     @keyframes tap { 0% { box-shadow: 0 0 0 0 rgba(58,142,255,.7); } 100% { box-shadow: 0 0 0 14px rgba(58,142,255,0); } }
     .way-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #050a14; border: 1px solid var(--accent-dim); margin-bottom: 0.9rem; }
     .way-ico svg { width: 18px; height: 18px; }
+    .pillars .card { position: relative; }
+    .way-img { position: absolute; top: 10px; right: 8px; width: 140px; height: auto; pointer-events: none; }
+    @media (max-width: 520px) { .way-img { width: 120px; } }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
     .stage { position: relative; max-width: 440px; width: 100%; justify-self: center; }
     .notif { display: flex; gap: 0.8rem; align-items: center; background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 0.75rem 1rem; max-width: 300px; margin-left: auto; box-shadow: 0 8px 24px rgba(0,0,0,.6);
@@ -279,9 +282,10 @@
       </div>
       <div class="card">
         <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <img class="way-img" src="img/phone-controls.webp" alt="A phone showing sliders for tilt, pan, lights and sound" width="900" height="506" loading="lazy">
         <p class="num">02 · IN YOUR HAND</p>
         <h3>Control it from your phone</h3>
-        <p>Your character has its own web page. Open it on your phone to say hello, play sounds, and set the lights and volume. No app to install, no account to create.</p>
+        <p>Your character has its own web page. Open it on your phone to say hello, move each servo, play sounds, and set the lights and volume. No app to install, no account to create.</p>
         <p class="moment">Tap “Say hello.” It looks up.</p>
       </div>
       <div class="card">
