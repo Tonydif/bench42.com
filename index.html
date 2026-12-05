@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bench42.com/">
   <meta property="og:title" content="Bench 42: You built something beautiful. Now bring it to life.">
-  <meta property="og:description" content="Animatronic controllers for the characters you print and build: motion, light and sound, controlled from your phone or cued by Home Assistant.">
+  <meta property="og:description" content="Animatronic solutions for the characters you print and build: motion, light and sound, controlled from your phone or cued by Home Assistant.">
   <meta property="og:image" content="https://bench42.com/img/og-card.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -68,6 +68,28 @@
     @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot { transition: none; } .stage.s3 .bot .eg, .notif.phone .ico { animation: none; } }
     .stage-ctl { position: absolute; right: 0; bottom: -2.25rem; background: none; border: 0; color: var(--faint); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.25rem 0; }
     .stage-ctl:hover { color: var(--text); }
+
+
+    /* The story: Tony tells it, Bench Head chimes in */
+    .story { padding-top: 6rem; }
+    .story-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; margin-bottom: 4.5rem; }
+    .story-intro h2 { margin-bottom: 1rem; }
+    .story-intro p { color: var(--muted); font-size: 1.1rem; max-width: 34rem; }
+    .story-intro figure img { border-radius: 14px; border: 1px solid #1f1f1f; }
+    .story-intro figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 0.5rem; }
+    .chapters { max-width: 46rem; }
+    .chapter { padding: 2.25rem 0; border-top: 1px solid var(--line); }
+    .chapter h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .chapter p { color: #cfcfcf; font-size: 1.08rem; max-width: 62ch; }
+    .chapter p + p { margin-top: 0.85rem; }
+    .chapter .said { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; line-height: 1.2; color: var(--text); margin: 0.25rem 0 1rem; max-width: 26ch; }
+    .bench-says { display: flex; gap: 0.9rem; align-items: flex-start; margin: 1.5rem 0 0 auto; max-width: 30rem; }
+    .bench-says .who { flex-shrink: 0; font-size: 0.85rem; color: var(--accent); padding-top: 0.95rem; white-space: nowrap; }
+    .bench-says .bubble { font-size: 1rem; }
+    .chapter.turn { border-top: 1px solid var(--accent-dim); }
+    .chapter.turn h3 { color: var(--accent); }
+    @media (max-width: 860px) { .story-intro { grid-template-columns: 1fr; gap: 2rem; } }
+    @media (max-width: 520px) { .bench-says { flex-direction: column; gap: 0.35rem; } .bench-says .who { padding-top: 0; } }
 
     /* Two houses: the tablet vs the character */
     .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
@@ -136,10 +158,10 @@
       </svg>
     </a>
     <nav>
+      <a href="#story">Our story</a>
       <a href="#characters">Characters</a>
       <a href="#how" class="opt">How it works</a>
-      <a href="#skits" class="opt">Skits</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="opt">Contact</a>
     </nav>
   </div>
 </header>
@@ -148,9 +170,9 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-    <p class="label">Animatronic controllers for the characters you print&nbsp;and&nbsp;build</p>
+    <p class="label">Animatronic solutions for the characters you print&nbsp;and&nbsp;build</p>
     <h1>You built something beautiful.<br><span class="alive">Now bring it to life.</span></h1>
-    <p class="lead">One plug-in solution for motion, light and sound. Tap it from your phone, or let Home Assistant cue it: the doorbell rings, your character turns and tells you who's there.</p>
+    <p class="lead">One plug-in solution for motion, light and sound. Tap it from your phone, or let Home Assistant cue it: the doorbell rings, your character turns and announces it.</p>
     <div class="chips">
       <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos, lights and sound</span>
       <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
@@ -208,6 +230,60 @@
 })();
 </script>
 
+<!-- THE STORY -->
+<section id="story" class="story">
+  <div class="container">
+    <div class="story-intro">
+      <div>
+        <h2>How a living room full of characters learned to talk.</h2>
+        <p>Every builder gets asked the question eventually. This is how I answered it. Bench Head, our demo character, will chime in.</p>
+      </div>
+      <figure>
+        <img src="img/bench-head.jpg" alt="Bench Head: an open-frame robot head with two round goggle eyes on a turning neck, mounted on a square base" width="1100" height="956" loading="lazy">
+        <figcaption>Bench Head, rendered from its design files.</figcaption>
+      </figure>
+    </div>
+
+    <div class="chapters">
+      <div class="chapter">
+        <h3>A hobby that grew</h3>
+        <p>It started with a 3D printer and a few small prints. Then the prints got bigger. Then they got life-size: the characters I grew up loving, standing in my living room.</p>
+      </div>
+
+      <div class="chapter">
+        <h3>The question</h3>
+        <p class="said">“So what do you plan to do with these things?”</p>
+        <p>My wife asked it kindly. I read between the lines: they were in the living room.</p>
+        <div class="bench-says"><span class="who">Bench Head</span><div class="bubble">For the record, I live in the workshop.</div></div>
+      </div>
+
+      <div class="chapter">
+        <h3>The answer</h3>
+        <p class="said">“I think I'll make them talk to each other.”</p>
+        <p>It sounded funny at the time. She laughed. I accepted the challenge.</p>
+      </div>
+
+      <div class="chapter">
+        <h3>Talk about what?</h3>
+        <p>A little episode, with my prints on stage and me as the studio audience? Brilliant. Then I pictured asking her to sit down and watch it, and I could feel the eye roll from across the house.</p>
+        <div class="bench-says"><span class="who">Bench Head</span><div class="bubble">Studio audiences are very hard to book.</div></div>
+      </div>
+
+      <div class="chapter">
+        <h3>Worth her time</h3>
+        <p>So I dug deeper. What if they said something useful, right when it mattered? A reminder. An announcement. The laundry is done. The garage is still open. The water filter is running low.</p>
+      </div>
+
+      <div class="chapter turn">
+        <h3>The house had the news all along</h3>
+        <p>Home Assistant already knew every event in our home. It was telling a screen nobody looks at. Now it cues the cast, and the whole house hears it, in character: useful news, delivered with a straight face.</p>
+        <p>And the story begins.</p>
+        <div class="bench-says"><span class="who">Bench Head</span><div class="bubble">The water filter is running low. I thought you should hear it from someone.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TWO HOUSES -->
 <section>
   <div class="container">
@@ -250,26 +326,6 @@
   </div>
 </section>
 
-<!-- PILLARS -->
-<!-- CLEAN BUILD + HOUSE: the two headlines -->
-<section>
-  <div class="container">
-    <h2>Plugs in clean. Plays with your house.</h2>
-    <div class="duo">
-      <div class="card">
-        <h3>One board. Every connection plugs in.</h3>
-        <p>Power, servos, light and speaker all plug straight into one compact solution, assembled and tested by hand. Your build goes together neatly and stays that way, show after show.</p>
-        <p class="moment">More showtime, less bench time.</p>
-      </div>
-      <div class="card">
-        <h3>Your home's news, performed.</h3>
-        <p>Connect Home Assistant and your character takes its cues from the house: the doorbell, the laundry, the garage, goodnight. Every notification becomes a skit.</p>
-        <p class="moment">“Goodnight. The doors are locked. I checked twice.”</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="container">
     <h2>Built in. In your hand. In your house.</h2>
@@ -305,7 +361,7 @@
     <h2>Four steps to a house that comes alive.</h2>
     <div class="steps">
       <div><h3>Pick your character's solution</h3><p>Each solution is made for one character, so the outputs match the build.</p></div>
-      <div><h3>Plug it in</h3><p>Servos, light and speaker plug straight into one board. 12 V in, and it's ready.</p></div>
+      <div><h3>Plug it in</h3><p>Servos, light and speaker plug straight into one solution. 12 V in, and it's ready.</p></div>
       <div><h3>Say hello</h3><p>Join your Wi-Fi, press one button, and watch it look up for the first time.</p></div>
       <div><h3>Give it a job</h3><p>Connect Home Assistant and choose what it announces. It's off the shelf for good.</p></div>
     </div>
@@ -318,7 +374,7 @@
     <h2>Your build, performing tonight.</h2>
     <p class="lead-in">Motion, light, sound and smart-home cues on one plug-in solution, tested by hand, with every lead in the box. Open it, plug in, and the character you built looks up and says hello the same evening.</p>
     <ul class="proof">
-      <li><b>Tested by hand</b>Works the first time you power it up.</li>
+      <li><b>Tested by hand</b>Each one is tested by hand before it ships.</li>
       <li><b>Everything in the box</b>Every lead you need to connect, ready to go.</li>
       <li><b>Performing tonight</b>Plug in, join your Wi-Fi, say hello.</li>
     </ul>
@@ -334,7 +390,7 @@
       <a class="card char-card" href="pit-board.html">
         <span><span class="tag">Coming December 8</span></span>
         <span class="board">Bench 42 for Pit</span>
-        <p>Head, neck, hip and arm motion, glowing eyes and sound. Assembled, flashed and tested by hand. $119.</p>
+        <p>Head, neck, hip and arm motion, glowing eyes and sound. Tested by hand. $119.</p>
         <span class="go">See the solution</span>
       </a>
       <div class="card char-card later">
@@ -354,6 +410,7 @@
       <ul class="list">
         <li>Works on its own out of the box. Home notifications need Home Assistant.</li>
         <li>AI voices and skits use third-party services (for example, ElevenLabs). They're paid, separate subscriptions, not included and not affiliated with Bench 42.</li>
+        <li>Home Assistant is a separate open-source project. Bench 42 is not affiliated with or endorsed by it.</li>
         <li>Hobby electronics for builders. Not a toy; not for children under 14. Not UL, CE or FCC certified as a finished device.</li>
         <li>No movie or character audio is included. Not affiliated with or endorsed by any film studio, franchise or model designer.</li>
       </ul>
