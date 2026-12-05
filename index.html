@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Pre-launch: remove this line on launch day. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Bench 42 — A house that comes alive</title>
+  <title>Bench 42 | A house that comes alive</title>
   <meta name="description" content="You built something beautiful. Bench 42 solutions bring the character you built to life with motion, light and sound, and turn your smart home's notifications into skits. Home Assistant ready.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bench42.com/">
-  <meta property="og:title" content="Bench 42 — You built something beautiful. Now bring it to life.">
+  <meta property="og:title" content="Bench 42: You built something beautiful. Now bring it to life.">
   <meta property="og:description" content="Animatronic controllers for the characters you print and build: motion, light and sound, controlled from your phone or cued by Home Assistant.">
   <meta property="og:image" content="https://bench42.com/img/og-card.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
     nav a { white-space: nowrap; }
     @media (max-width: 640px) { nav a.opt { display: none; } }
     .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.5rem 0 1.9rem; }
-    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-size: 0.85rem; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
     .chip svg, .way-ico svg { width: 15px; height: 15px; flex-shrink: 0; }
     .notif .phn { display: none; } .notif.phone .phn { display: inline; } .notif.phone .bell { display: none; }
     .notif.phone .ico { animation: tap 1.2s ease-out 1; }
@@ -39,16 +39,16 @@
     .way-img.tall { width: 46px; top: 14px; right: 18px; }
     @media (max-width: 520px) { .way-img { width: 120px; } .way-img.tall { width: 40px; } }
     .mood { margin: 1.5rem 0 2rem; } .mood img { display: block; width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 45%; border-radius: 14px; border: 1px solid #1f1f1f; }
-    .mood figcaption { font-size: 0.75rem; color: #555; margin-top: 0.45rem; }
+    .mood figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 0.45rem; }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
     .stage { position: relative; max-width: 440px; width: 100%; justify-self: center; }
     .notif { display: flex; gap: 0.8rem; align-items: center; background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 0.75rem 1rem; max-width: 300px; margin-left: auto; box-shadow: 0 8px 24px rgba(0,0,0,.6);
              opacity: 0; transform: translateY(-14px) scale(.97); transition: opacity .45s ease, transform .45s ease; }
     .notif .ico { flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; background: #1a1a1a; display: grid; place-items: center; }
     .notif .ico svg { width: 18px; height: 18px; }
-    .notif .t { font-size: 0.72rem; letter-spacing: 0.06em; color: #888; text-transform: uppercase; }
+    .notif .t { font-size: 0.85rem; color: #888; }
     .notif .m { font-size: 0.95rem; color: #ddd; }
-    .notif .when { margin-left: auto; font-size: 0.7rem; color: #555; align-self: flex-start; }
+    .notif .when { margin-left: auto; font-size: 0.75rem; color: var(--faint); align-self: flex-start; }
     .stage.s1 .notif { opacity: 1; transform: none; }
     .perf { display: flex; align-items: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
     .bot { position: relative; width: 210px; flex-shrink: 0; transform-origin: 50% 90%; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
@@ -65,16 +65,18 @@
     .stage.s3 .say { opacity: 1; transform: none; }
     .shelf { height: 2px; background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent); margin-top: -2px; }
     @media (max-width: 480px) { .bot { width: 140px; } .stage .say { margin-bottom: 84px; font-size: 0.92rem; } }
-    @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot { transition: none; } .stage.s3 .bot .eg { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .notif, .stage .say, .bot { transition: none; } .stage.s3 .bot .eg, .notif.phone .ico { animation: none; } }
+    .stage-ctl { position: absolute; right: 0; bottom: -2.25rem; background: none; border: 0; color: var(--faint); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.25rem 0; }
+    .stage-ctl:hover { color: var(--text); }
 
     /* Two houses: the tablet vs the character */
     .houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .house { border: 1.5px solid var(--line); padding: 1.75rem; }
-    .house .who { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; margin-bottom: 1.25rem; color: #666; }
+    .house .who { font-family: var(--font-display); font-size: 0.9rem; margin-bottom: 1.25rem; color: var(--faint); }
     .house.alive .who { color: var(--accent); }
-    .tablet { background: #0d0d0d; border: 1px solid #222; border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.9rem; color: #777; }
+    .tablet { background: #0d0d0d; border: 1px solid #222; border-radius: 10px; padding: 1.1rem 1.25rem; font-size: 0.9rem; color: var(--muted); }
     .tablet b { display: block; color: #999; font-weight: 600; margin-bottom: 0.15rem; }
-    .house .caption { color: #555; font-size: 0.85rem; margin-top: 1rem; font-style: italic; }
+    .house .caption { color: var(--faint); font-size: 0.85rem; margin-top: 1rem; font-style: italic; }
     .speaker { display: flex; gap: 1rem; align-items: flex-start; }
     .eye { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #9cc6ff 0%, var(--accent) 45%, #0b2a55 75%, #000 100%); box-shadow: 0 0 18px 4px rgba(58,142,255,.55); animation: glow 2.4s ease-in-out infinite; }
     @keyframes glow { 50% { box-shadow: 0 0 30px 9px rgba(58,142,255,.8); } }
@@ -87,21 +89,21 @@
 
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; counter-reset: s; }
     .steps div { counter-increment: s; }
-    .steps div::before { content: counter(s); display: block; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .steps div::before { content: counter(s); display: block; font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.4rem; }
     .steps h3 { font-size: 1rem; margin-bottom: 0.35rem; }
     .steps p { color: var(--muted); font-size: 0.92rem; }
 
     .char-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
-    .char-card .board { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.6rem; }
+    .char-card .board { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.6rem; }
     .char-card p { flex: 1; }
-    .char-card .go { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; color: var(--accent); margin-top: 1.25rem; }
+    .char-card .go { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 1.25rem; }
     a.char-card:hover { background: #050a14; }
-    .char-card.later { opacity: 0.55; }
+    .char-card.later p, .char-card.later .board { color: var(--faint); }
 
     .script { border: 1.5px solid var(--accent-dim); background: #03060c; padding: 1.75rem; max-width: 640px; }
-    .script .cue { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.68rem; letter-spacing: 0.14em; color: #8a8a8a; border: 1px solid #222; display: inline-block; padding: 0.35rem 0.7rem; margin-bottom: 1.25rem; }
-    .script .line { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; padding: 0.35rem 0; }
-    .script .who { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); padding-top: 0.2rem; }
+    .script .cue { font-size: 0.85rem; color: var(--muted); border: 1px solid #222; display: inline-block; padding: 0.35rem 0.7rem; margin-bottom: 1.25rem; }
+    .script .line { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0.75rem; padding: 0.35rem 0; }
+    .script .who { font-size: 0.9rem; color: var(--accent); padding-top: 0.2rem; }
     .script .say { color: #e8f0ff; }
     .script .say.chirp { color: #9cc6ff; font-style: italic; }
     .script .stage { color: #6f8fbf; font-style: italic; padding: 0.5rem 0 0; }
@@ -114,9 +116,9 @@
     .tonight { background: radial-gradient(ellipse at 50% 0%, rgba(58,142,255,.09), transparent 65%); }
     .tonight .lead-in { max-width: 640px; color: #cfcfcf; font-size: 1.1rem; line-height: 1.6; }
     .proof { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5px; background: var(--line); border: 1.5px solid var(--line); }
-    .proof li { background: #000; padding: 1.1rem 1.25rem; color: #9a9a9a; font-size: 0.92rem; }
-    .proof li b { display: block; color: #fff; font-size: 1rem; margin-bottom: 0.3rem; }
-    .tonight .closer { max-width: 640px; color: #fff; font-size: 1.05rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; }
+    .proof li { background: var(--bg); padding: 1.1rem 1.25rem; color: #9a9a9a; font-size: 0.92rem; }
+    .proof li b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 0.3rem; }
+    .tonight .closer { max-width: 640px; color: var(--text); font-size: 1.05rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; }
   </style>
 </head>
 <body>
@@ -124,7 +126,7 @@
 <header>
   <div class="container header-inner">
     <a href="index.html" aria-label="Bench 42 home">
-      <svg class="logo-svg" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg">
+      <svg class="logo-svg" aria-hidden="true" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(26,27)">
           <line x1="0" y1="-19" x2="0" y2="19" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
           <line x1="16.5" y1="-9.5" x2="-16.5" y2="9.5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
@@ -150,13 +152,13 @@
     <h1>You built something beautiful.<br><span class="alive">Now bring it to life.</span></h1>
     <p class="lead">One plug-in solution for motion, light and sound. Tap it from your phone, or let Home Assistant cue it: the doorbell rings, your character turns and tells you who's there.</p>
     <div class="chips">
-      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos · Lights · Sound</span>
-      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
-      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
+      <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos, lights and sound</span>
+      <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
+      <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
     </div>
     <div class="ctas">
-      <a href="#characters" class="btn solid">FIND YOUR CHARACTER</a>
-      <a href="mailto:info@bench42.com?subject=Notify%20me%20when%20Bench%2042%20launches" class="btn">NOTIFY ME AT LAUNCH</a>
+      <a href="#characters" class="btn solid">Find your character</a>
+      <a href="mailto:info@bench42.com?subject=Notify%20me%20when%20Bench%2042%20launches" class="btn">Notify me at launch</a>
     </div>
     </div>
     <div class="stage s1 s2 s3" id="stage" role="img" aria-label="Illustration: a phone tap or a smart-home notification arrives, and a 3D-printed character on a shelf lights up and performs it out loud.">
@@ -170,6 +172,7 @@
         <p class="say" id="say">“Someone is at the door. They seem friendly.”</p>
       </div>
       <div class="shelf"></div>
+      <button type="button" class="stage-ctl" id="stageCtl" aria-pressed="false">Pause</button>
     </div>
   </div>
 </section>
@@ -185,7 +188,12 @@
     ['Goodnight', 'All doors locked', '“Goodnight. The doors are locked. I checked twice.”']
   ], i = 0;
   var nT = document.getElementById('nT'), nM = document.getElementById('nM'), say = document.getElementById('say'), nf = document.getElementById('notif');
+  var paused = false, held = false, ctl = document.getElementById('stageCtl');
+  ctl.addEventListener('click', function () { paused = !paused; ctl.textContent = paused ? 'Play' : 'Pause'; ctl.setAttribute('aria-pressed', paused); });
+  st.addEventListener('mouseenter', function () { held = true; }); st.addEventListener('mouseleave', function () { held = false; });
+  st.addEventListener('focusin', function () { held = true; }); st.addEventListener('focusout', function () { held = false; });
   function play() {
+    if (paused || held) return;
     var s = S[i]; nT.textContent = s[0]; nM.textContent = s[1]; say.textContent = s[2];
     nf.className = s[3] ? 'notif phone' : 'notif';
     st.className = 'stage';
@@ -195,7 +203,7 @@
     setTimeout(function () { st.className = 'stage s1 s2'; }, 4600);
     i = (i + 1) % S.length;
   }
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { st.className = 'stage s1 s2 s3'; return; }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { st.className = 'stage s1 s2 s3'; ctl.hidden = true; return; }
   play(); setInterval(play, 6000);
 })();
 </script>
@@ -203,16 +211,15 @@
 <!-- TWO HOUSES -->
 <section>
   <div class="container">
-    <p class="label">Same notification. Two houses.</p>
     <h2>Notifications are boring. Your characters aren't.</h2>
     <div class="houses">
       <div class="house">
-        <p class="who">THE TABLET ON THE WALL</p>
-        <div class="tablet"><b>Dryer</b>Cycle complete · 7:42 PM</div>
+        <p class="who">The tablet on the wall</p>
+        <div class="tablet"><b>Dryer</b>Cycle complete at 7:42 PM</div>
         <p class="caption">Nobody looked.</p>
       </div>
       <div class="house alive">
-        <p class="who">THE CHARACTER YOU BUILT</p>
+        <p class="who">The character you built</p>
         <div class="speaker">
           <div class="eye" aria-hidden="true"></div>
           <div class="bubble">“The laundry is done. It has been done for some time.”</div>
@@ -227,18 +234,17 @@
 <!-- SKIT -->
 <section id="skits">
   <div class="container">
-    <p class="label">Turn every notification into a skit</p>
     <h2>Your house sends alerts. Your characters put on a show.</h2>
     <figure class="mood"><img src="img/shelf-scene.webp" alt="Concept illustration: small printed characters on a living-room bookshelf at dusk, one with glowing eyes" width="1600" height="900" loading="lazy"><figcaption>Concept illustration.</figcaption></figure>
     <div class="script">
-      <span class="cue">CUE · GARAGE DOOR OPEN 47 MIN</span>
-      <div class="line"><span class="who">THE ONE ON THE BOOKSHELF</span><span class="say">The garage door is open.</span></div>
-      <div class="line"><span class="who">PIT</span><span class="say chirp">[three urgent chirps]</span></div>
-      <div class="line"><span class="who">THE ONE ON THE BOOKSHELF</span><span class="say">Forty-seven minutes.</span></div>
-      <div class="line"><span class="who">PIT</span><span class="say chirp">[a long, low, disappointed warble]</span></div>
-      <div class="line"><span class="who">THE ONE ON THE BOOKSHELF</span><span class="say">Should we tell someone?</span></div>
-      <div class="line"><span class="who">PIT</span><span class="say chirp">[one short chirp. Turns slowly toward you.]</span></div>
-      <div class="line"><span class="who">THE ONE ON THE BOOKSHELF</span><span class="say">He says we are telling someone.</span></div>
+      <span class="cue">Cue: garage door open 47 min</span>
+      <div class="line"><span class="who">The one on the bookshelf</span><span class="say">The garage door is open.</span></div>
+      <div class="line"><span class="who">Pit</span><span class="say chirp">[three urgent chirps]</span></div>
+      <div class="line"><span class="who">The one on the bookshelf</span><span class="say">Forty-seven minutes.</span></div>
+      <div class="line"><span class="who">Pit</span><span class="say chirp">[a long, low, disappointed warble]</span></div>
+      <div class="line"><span class="who">The one on the bookshelf</span><span class="say">Should we tell someone?</span></div>
+      <div class="line"><span class="who">Pit</span><span class="say chirp">[one short chirp. Turns slowly toward you.]</span></div>
+      <div class="line"><span class="who">The one on the bookshelf</span><span class="say">He says we are telling someone.</span></div>
     </div>
     <p class="lead" style="margin-top:2rem">Every alert your home sends is a cue. Your characters take it from there: one line or a whole scene. Talkers talk; chirpers chirp, and everyone in the room knows exactly what they meant. Swap skits with other builders in the Skit Library, opening in January.</p>
   </div>
@@ -248,17 +254,14 @@
 <!-- CLEAN BUILD + HOUSE: the two headlines -->
 <section>
   <div class="container">
-    <p class="label">Build it once. Enjoy it every day.</p>
     <h2>Plugs in clean. Plays with your house.</h2>
     <div class="duo">
       <div class="card">
-        <p class="num">PLUGS IN CLEAN</p>
         <h3>One board. Every connection plugs in.</h3>
         <p>Power, servos, light and speaker all plug straight into one compact solution, assembled and tested by hand. Your build goes together neatly and stays that way, show after show.</p>
         <p class="moment">More showtime, less bench time.</p>
       </div>
       <div class="card">
-        <p class="num">PLAYS WITH YOUR HOUSE</p>
         <h3>Your home's news, performed.</h3>
         <p>Connect Home Assistant and your character takes its cues from the house: the doorbell, the laundry, the garage, goodnight. Every notification becomes a skit.</p>
         <p class="moment">“Goodnight. The doors are locked. I checked twice.”</p>
@@ -269,29 +272,25 @@
 
 <section>
   <div class="container">
-    <p class="label">Three ways it comes alive</p>
     <h2>Built in. In your hand. In your house.</h2>
     <div class="pillars">
       <div class="card">
-        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
         <img class="way-img" src="img/servo.webp" alt="A small hobby servo with its plug" width="700" height="387" loading="lazy">
-        <p class="num">01 · BUILT IN</p>
+        <p class="num">Built in</p>
         <h3>Motion, light and sound</h3>
         <p>Servos, glowing eyes and a speaker, all driven from one plug-in solution. Every connection plugs in, and dedicated power keeps every move smooth.</p>
         <p class="moment">Build it once. Enjoy it every day.</p>
       </div>
       <div class="card">
-        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
         <img class="way-img" src="img/phone-controls.webp" alt="A phone showing sliders for tilt, pan, lights and sound" width="900" height="412" loading="lazy">
-        <p class="num">02 · IN YOUR HAND</p>
+        <p class="num">In your hand</p>
         <h3>Control it from your phone</h3>
         <p>Your character has its own web page. Open it on your phone to say hello, move each servo, play sounds, and set the lights and volume. No app to install, no account to create.</p>
         <p class="moment">Tap “Say hello.” It looks up.</p>
       </div>
       <div class="card">
-        <span class="way-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
         <img class="way-img tall" src="img/doorbell.webp" alt="A smart video doorbell" width="300" height="759" loading="lazy">
-        <p class="num">03 · IN YOUR HOUSE</p>
+        <p class="num">In your house</p>
         <h3>Home Assistant skits</h3>
         <p>Connect Home Assistant and every notification becomes a cue: doorbell, laundry, garage, goodnight. Give your characters voices and they perform together.</p>
         <p class="moment">“Someone is at the door. They seem friendly.”</p>
@@ -303,7 +302,6 @@
 <!-- HOW IT WORKS -->
 <section id="how">
   <div class="container">
-    <p class="label">How it works</p>
     <h2>Four steps to a house that comes alive.</h2>
     <div class="steps">
       <div><h3>Pick your character's solution</h3><p>Each solution is made for one character, so the outputs match the build.</p></div>
@@ -317,7 +315,6 @@
 <!-- VALUE: skip to the good part -->
 <section class="tonight">
   <div class="container">
-    <p class="label">Skip to the good part</p>
     <h2>Your build, performing tonight.</h2>
     <p class="lead-in">Motion, light, sound and smart-home cues on one plug-in solution, tested by hand, with every lead in the box. Open it, plug in, and the character you built looks up and says hello the same evening.</p>
     <ul class="proof">
@@ -332,19 +329,16 @@
 <!-- CHARACTERS -->
 <section id="characters">
   <div class="container">
-    <p class="label">Characters</p>
     <h2>Pick the character you're building.</h2>
     <div class="grid">
       <a class="card char-card" href="pit-board.html">
         <span><span class="tag">Coming December 8</span></span>
-        <p class="num">PIT CHARACTER</p>
         <span class="board">Bench 42 for Pit</span>
         <p>Head, neck, hip and arm motion, glowing eyes and sound. Assembled, flashed and tested by hand. $119.</p>
-        <span class="go">SEE THE SOLUTION →</span>
+        <span class="go">See the solution</span>
       </a>
       <div class="card char-card later">
         <span><span class="tag soon">Later</span></span>
-        <p class="num">MORE CHARACTERS</p>
         <span class="board">On the bench</span>
         <p>Solutions for more characters are in testing now. Each one ships only after it has run in our own builds.</p>
       </div>
@@ -356,7 +350,7 @@
 <section>
   <div class="container">
     <div class="note">
-      <h3>GOOD TO KNOW</h3>
+      <h3>Good to know</h3>
       <ul class="list">
         <li>Works on its own out of the box. Home notifications need Home Assistant.</li>
         <li>AI voices and skits use third-party services (for example, ElevenLabs). They're paid, separate subscriptions, not included and not affiliated with Bench 42.</li>
@@ -370,10 +364,9 @@
 <!-- SIGN-OFF / CONTACT -->
 <section id="contact" class="signoff">
   <div class="container">
-    <p class="label">Ask the bench</p>
     <h2>It's been on the shelf long enough.</h2>
     <p class="lead">Building a character and wondering what fits? Want to hear the day it launches? Email us. A real person on the bench answers.</p>
-    <a class="btn" href="mailto:info@bench42.com">INFO@BENCH42.COM</a>
+    <a class="btn" href="mailto:info@bench42.com">info@bench42.com</a>
   </div>
 </section>
 
@@ -382,7 +375,7 @@
     <div>
       <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Returns &amp; Warranty</a><a href="#">Shipping</a><a href="#">Safety</a>
     </div>
-    <p>© 2026 Bench 42 LLC · Central Florida · A house that comes alive.</p>
+    <p>© 2026 Bench 42 LLC, Central Florida. A house that comes alive.</p>
   </div>
 </footer>
 

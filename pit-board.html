@@ -11,29 +11,29 @@
   <meta property="og:description" content="The complete animatronic solution for your printed Pit: servos, glowing eyes and sound, controlled from your phone or cued by Home Assistant.">
   <meta property="og:image" content="https://bench42.com/img/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Bench 42 for Pit – the complete animatronic solution</title>
+  <title>Bench 42 for Pit: the complete animatronic solution</title>
   <meta name="description" content="Bring the pit character you built to life: 4 servos, a light ring and sound in one compact 12 V solution. Assembled, flashed and tested. Home Assistant ready.">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap&text=BENCH%2042" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
     .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
-    .price { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 2.2rem; font-weight: 900; margin: 0.5rem 0 0.25rem; }
-    .price-note { color: #777; font-size: 0.85rem; margin-bottom: 1.75rem; line-height: 1.6; }
+    .price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; margin: 0.5rem 0 0.25rem; }
+    .price-note { color: var(--faint); font-size: 0.85rem; margin-bottom: 1.75rem; line-height: 1.6; }
     .price-value { color: #6fb0ff; font-weight: 700; font-size: 0.95rem; }
-    figure figcaption { font-size: 0.72rem; color: #555; margin-top: 0.5rem; }
+    figure figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 0.5rem; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-    .two h3 { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; color: #777; margin-bottom: 0.75rem; text-transform: uppercase; }
+    .two h3 { font-family: var(--font-display); font-size: 1rem; color: var(--muted); margin-bottom: 0.75rem; }
     @media (max-width: 800px) { .hero-grid, .two { grid-template-columns: 1fr; gap: 2rem; } }
     .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; }
-    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-size: 0.85rem; color: #d6e6ff; border: 1px solid var(--accent-dim); background: #050a14; border-radius: 999px; padding: 0.45rem 0.8rem; }
     .chip svg { width: 15px; height: 15px; flex-shrink: 0; }
     .levels { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .levels th, .levels td { text-align: left; padding: 1rem 0.75rem; border-bottom: 1px solid #111; vertical-align: top; }
-    .levels thead th { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.62rem; letter-spacing: 0.16em; color: #777; font-weight: 400; text-transform: uppercase; border-bottom: 1px solid #222; }
-    .levels tbody th { font-weight: 600; color: #fff; width: 22%; }
+    .levels thead th { font-family: var(--font-display); font-size: 0.85rem; color: var(--faint); font-weight: 400; border-bottom: 1px solid #222; }
+    .levels tbody th { font-weight: 600; color: var(--text); width: 22%; }
     .levels tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
     .levels td { color: #bbb; }
-    .dots { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: var(--accent); letter-spacing: 0.2em; white-space: nowrap; }
+    .dots { font-family: var(--font-display); color: var(--accent); letter-spacing: 0.2em; white-space: nowrap; }
     .dots span { color: #2a2a2a; }
     .dots + em { display: block; font-style: normal; color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
     .levels-note { color: var(--muted); font-size: 0.85rem; margin-top: 1.25rem; }
@@ -43,7 +43,7 @@
       .levels tr { padding: 1.25rem 0; border-bottom: 1px solid #1a1a1a; }
       .levels th, .levels td { border: 0; padding: 0.3rem 0; }
       .levels tbody th { width: 100%; }
-      .levels td::before { content: attr(data-label); display: block; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.58rem; letter-spacing: 0.16em; color: #666; text-transform: uppercase; margin-top: 0.6rem; }
+      .levels td::before { content: attr(data-label); display: block; font-family: var(--font-display); font-size: 0.8rem; color: var(--faint); margin-top: 0.6rem; }
     }
   </style>
 </head>
@@ -52,7 +52,7 @@
 <header>
   <div class="container header-inner">
     <a href="index.html" aria-label="Bench 42 home">
-      <svg class="logo-svg" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg">
+      <svg class="logo-svg" aria-hidden="true" viewBox="0 0 280 54" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(26,27)">
           <line x1="0" y1="-19" x2="0" y2="19" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
           <line x1="16.5" y1="-9.5" x2="-16.5" y2="9.5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
@@ -72,20 +72,16 @@
 <section>
   <div class="container hero-grid">
     <div>
-      <p class="label">For the Pit Character</p>
       <h1>Bench 42 for Pit</h1>
-      <p class="lead">It turns. It glows. It chirps at the house's news like it's opening night. Head, neck, hip and arm motion, glowing eyes and sound in one compact solution, assembled, flashed and tested by hand. Every connection plugs in. Build it once, enjoy it every day.</p>
-      <div>
-        <span class="tag">4 servos + 2 spare</span><span class="tag">7-LED glowing eyes</span><span class="tag">Plugs in clean</span>
-      </div>
+      <p class="lead">It turns. It glows. It chirps at the house's news like it's opening night: head, neck, hip and arm motion, glowing eyes and sound in one compact solution, tested by hand.</p>
       <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos · Lights · Sound</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Servos, lights and sound</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone control</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
       </div>
       <p class="price">$119</p>
-      <p class="price-note"><span class="price-value">Everything in the box · Performing tonight</span><br>Assembled and tested by hand · ships from Florida · US only for now</p>
-      <a class="btn solid" href="mailto:info@bench42.com?subject=Bench%2042%20for%20Pit%20%E2%80%94%20notify%20me">NOTIFY ME WHEN IT'S IN STOCK</a>
+      <p class="price-note"><span class="price-value">Everything in the box. Performing tonight.</span><br>Ships from Florida, US only for now.</p>
+      <a class="btn solid" href="mailto:info@bench42.com?subject=Bench%2042%20for%20Pit%20%E2%80%94%20notify%20me">Notify me when it's in stock</a>
     </div>
     <figure>
       <img src="img/pit-board-boxed.webp" alt="Bench 42 for Pit in an anti-static bag inside a kraft shipping box" width="2000" height="1333">
@@ -97,15 +93,14 @@
 <!-- WHAT IT DOES -->
 <section>
   <div class="container">
-    <p class="label">What it does</p>
     <h2>Everything your Pit needs to steal the show.</h2>
     <div class="grid">
-      <div class="card"><p class="num">01 · MOTION</p><h3>It looks at you</h3><p>Head swivel, head tilt, hip and arm, smooth and independent. Two spare channels for whatever you add next.</p></div>
-      <div class="card"><p class="num">02 · POWER</p><h3>Smooth, every scene</h3><p>Motion and brain each run on their own dedicated power, so every move is smooth and steady, show after show.</p></div>
-      <div class="card"><p class="num">03 · LIGHT</p><h3>Eyes that glow</h3><p>Drive a 7-LED RGB jewel for eyes or a chest glow, in any color you like. Works great with the Adafruit NeoPixel Jewel (7 LED), or any 7-LED WS2812-compatible jewel.</p></div>
-      <div class="card"><p class="num">04 · SOUND</p><h3>A chirp for every scene</h3><p>Plays clips from a microSD card: chitters, beeps, warbles, whatever your Pit has to say. Your first skit is waiting on the quick-start page.</p></div>
-      <div class="card"><p class="num">05 · SMART HOME</p><h3>Every notification becomes a skit</h3><p>Built on ESPHome for Home Assistant. Laundry done? A happy chirp. Garage open too long? An urgent warble and a slow head turn. Or run it standalone.</p></div>
-      <div class="card"><p class="num">06 · READY</p><h3>Plugs in clean</h3><p>Every connection plugs in: servos, light, speaker, and a tool-free 12 V lever terminal with built-in protection. More showtime, less bench time.</p></div>
+      <div class="card"><h3>It looks at you</h3><p>Head swivel, head tilt, hip and arm, smooth and independent. Two spare channels for whatever you add next.</p></div>
+      <div class="card"><h3>Smooth, every scene</h3><p>Motion and brain each run on their own dedicated power, so every move is smooth and steady, show after show.</p></div>
+      <div class="card"><h3>Eyes that glow</h3><p>Drive a 7-LED RGB jewel for eyes or a chest glow, in any color you like. Works great with the Adafruit NeoPixel Jewel (7 LED), or any 7-LED WS2812-compatible jewel.</p></div>
+      <div class="card"><h3>A chirp for every scene</h3><p>Plays clips from a microSD card: chitters, beeps, warbles, whatever your Pit has to say. Your first skit is waiting on the quick-start page.</p></div>
+      <div class="card"><h3>Every notification becomes a skit</h3><p>Built on ESPHome for Home Assistant. Laundry done? A happy chirp. Garage open too long? An urgent warble and a slow head turn. Or run it standalone.</p></div>
+      <div class="card"><h3>Plugs in clean</h3><p>Every connection plugs in: servos, light, speaker, and a tool-free 12 V lever terminal with built-in protection. More showtime, less bench time.</p></div>
     </div>
   </div>
 </section>
@@ -113,7 +108,6 @@
 <!-- LEVELS: difficulty + what you need -->
 <section id="levels">
   <div class="container">
-    <p class="label">Pick your level</p>
     <h2>Start with a chirp. Grow into a whole show.</h2>
     <table class="levels">
       <thead>
@@ -121,20 +115,20 @@
       </thead>
       <tbody>
         <tr>
-          <th>1 · Phone<small>Your Pit moves, glows and chirps, controlled from its own web page on your phone. No app, no account.</small></th>
-          <td data-label="Difficulty"><span class="dots">●<span>●●</span></span><em>Easy</em></td>
+          <th>1. Phone<small>Your Pit moves, glows and chirps, controlled from its own web page on your phone. No app, no account.</small></th>
+          <td data-label="Difficulty"><span class="dots" aria-hidden="true">●<span>●●</span></span><em>Easy</em></td>
           <td data-label="What you'll need">12 V power supply, servos, a 7-LED light jewel, a speaker, a microSD card with your sounds, and a phone or computer on your Wi-Fi.</td>
           <td data-label="Skills it uses">Plugging in connectors, copying files to a microSD card, joining Wi-Fi.</td>
         </tr>
         <tr>
-          <th>2 · Smart home<small>Your house cues the show: doorbell, laundry, garage, goodnight.</small></th>
-          <td data-label="Difficulty"><span class="dots">●●<span>●</span></span><em>Moderate</em></td>
+          <th>2. Smart home<small>Your house cues the show: doorbell, laundry, garage, goodnight.</small></th>
+          <td data-label="Difficulty"><span class="dots" aria-hidden="true">●●<span>●</span></span><em>Moderate</em></td>
           <td data-label="What you'll need">Everything in Level 1, plus Home Assistant running on your home network, and the sensors or devices you want as cues.</td>
           <td data-label="Skills it uses">Adding a device to Home Assistant, building a simple automation.</td>
         </tr>
         <tr>
-          <th>3 · Full skits<small>A scripted scene: talking characters deliver the lines, and your Pit reacts on cue.</small></th>
-          <td data-label="Difficulty"><span class="dots">●●●</span><em>Advanced</em></td>
+          <th>3. Full skits<small>A scripted scene: talking characters deliver the lines, and your Pit reacts on cue.</small></th>
+          <td data-label="Difficulty"><span class="dots" aria-hidden="true">●●●</span><em>Advanced</em></td>
           <td data-label="What you'll need">Everything in Level 2, plus at least one talking character, and an AI voice service subscription (for example, ElevenLabs).</td>
           <td data-label="Skills it uses">Writing a short script, timing cues in a Home Assistant script.</td>
         </tr>
@@ -168,13 +162,13 @@
       <table class="specs">
         <tr><th>Board size</th><td>100 × 66 mm, M3 mounting holes</td></tr>
         <tr><th>Power in</th><td>12 V DC, lever terminal (no screwdriver)</td></tr>
-        <tr><th>Protection</th><td>Reverse polarity · resettable fuse</td></tr>
+        <tr><th>Protection</th><td>Reverse polarity and a resettable fuse</td></tr>
         <tr><th>Servo outputs</th><td>6 (4 used by the Pit Character)</td></tr>
         <tr><th>Servo power</th><td>Dedicated 5 A supply</td></tr>
         <tr><th>Light</th><td>1 × WS2812-compatible output, set up for a 7-LED jewel</td></tr>
         <tr><th>Sound</th><td>microSD clips, speaker terminal</td></tr>
         <tr><th>Wireless</th><td>Wi-Fi</td></tr>
-        <tr><th>Software</th><td>ESPHome · Home Assistant</td></tr>
+        <tr><th>Software</th><td>ESPHome, Home Assistant</td></tr>
       </table>
     </div>
   </div>
@@ -184,7 +178,7 @@
 <section>
   <div class="container">
     <div class="note">
-      <h3>GOOD TO KNOW</h3>
+      <h3>Good to know</h3>
       <ul class="list">
         <li>Hobby electronics for builders. Not a toy; not for children under 14.</li>
         <li>Not UL, CE or FCC certified as a finished device.</li>
@@ -200,10 +194,9 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
-    <p class="label">Questions?</p>
     <h2>Ask the bench.</h2>
-    <p class="lead">Wondering whether it fits your build? Email us — every question helps us write a better guide.</p>
-    <a class="btn" href="mailto:info@bench42.com?subject=Bench%2042%20for%20Pit%20question">INFO@BENCH42.COM</a>
+    <p class="lead">Wondering whether it fits your build? Email us. Every question helps us write a better guide.</p>
+    <a class="btn" href="mailto:info@bench42.com?subject=Bench%2042%20for%20Pit%20question">info@bench42.com</a>
   </div>
 </section>
 
@@ -212,7 +205,7 @@
     <div>
       <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Returns &amp; Warranty</a><a href="#">Shipping</a><a href="#">Safety</a>
     </div>
-    <p>© 2026 Bench 42 LLC · Central Florida</p>
+    <p>© 2026 Bench 42 LLC, Central Florida</p>
   </div>
 </footer>
 
