@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap&text=BENCH%2042" rel="stylesheet">
   <script>try{if(localStorage.getItem('b42-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="assets/bench-head/demo.css">
   <style>
     .hero { padding: 6rem 0 5rem; }
     .hero h1 .still { color: var(--muted); }
@@ -160,6 +161,7 @@
     </a>
     <nav>
       <a href="#story">Our story</a>
+      <a href="#bench-head"><span class="nav-long">Meet </span>Bench Head</a>
       <a href="#characters" class="opt-sm">Characters</a>
       <a href="#how" class="opt">How it works</a>
       <a href="#contact" class="opt">Contact</a>
@@ -286,6 +288,59 @@
   </div>
 </section>
 
+<!-- MEET BENCH HEAD: interactive preview. The model, Three.js and audio load only on click. -->
+<section id="bench-head">
+  <div class="container bh-intro">
+    <p class="label">Try it here</p>
+    <h2>Meet Bench Head.</h2>
+    <p class="lead">Our printable demo character. Move its head and eyes, have it say hello, and hear how it tells the house the dryer is done.</p>
+    <p class="bh-explain">An interactive browser simulation of Bench Head's design files. The phone layout and motion are illustrative; the dryer example is a proposed Home Assistant routine.</p>
+    <button class="btn solid" id="load-demo" type="button" aria-controls="demo-mount" aria-expanded="false">Try the interactive preview</button>
+    <p id="page-status" role="status" aria-live="polite"></p>
+    <noscript><p>The interactive preview needs JavaScript.</p></noscript>
+    <div id="demo-mount" hidden>
+      <div id="b42-demo-simulator">
+  
+  <div class="bh-top">
+    <h3>Bench Head demo preview</h3>
+    <span class="bh-meta">Simulation · No hardware connection</span>
+  </div>
+  <div class="bh-layout">
+    <div class="bh-model">
+      <div class="bh-stage" id="bh-stage">
+        <canvas id="bh-canvas" aria-label="Interactive CAD model of Bench Head. Four simulated motion controls are beside the model."></canvas>
+        <span class="bh-stage-label" id="bh-load">Loading model…</span>
+      </div>
+      <div class="bh-status" id="bh-status" role="status" aria-live="polite">Ready for a simulated phone command.</div>
+      <div class="bh-meta">Illustrative movement · PCB shown schematically</div>
+    </div>
+    <section class="bh-phone" aria-label="Illustrative phone controls">
+      <div class="bh-phone-header">
+        <strong>Bench Head</strong>
+        <span class="bh-meta">Phone controls · Illustrative layout</span>
+      </div>
+      <div class="bh-controls">
+        <label class="bh-field" for="bh-pan"><span class="bh-field-top"><span>Head pan</span><output id="bh-pan-value">0°</output></span><input id="bh-pan" type="range" min="-60" max="60" value="0" step="1"></label>
+        <label class="bh-field" for="bh-tilt"><span class="bh-field-top"><span>Head tilt</span><output id="bh-tilt-value">0°</output></span><input id="bh-tilt" type="range" min="-20" max="20" value="0" step="1"></label>
+        <label class="bh-field" for="bh-swivel"><span class="bh-field-top"><span>Eye swivel</span><output id="bh-swivel-value">0°</output></span><input id="bh-swivel" type="range" min="-43" max="43" value="0" step="1"></label>
+        <label class="bh-field" for="bh-eye-tilt"><span class="bh-field-top"><span>Eye up/down</span><output id="bh-eye-tilt-value">0°</output></span><input id="bh-eye-tilt" type="range" min="-18" max="18" value="0" step="1"></label>
+      </div>
+      <div class="bh-events">
+        <button id="bh-hello" class="cursor-interaction" type="button" disabled>Say Hello</button>
+        <button id="bh-dryer" class="cursor-interaction" type="button" disabled>Simulate dryer complete</button>
+      </div>
+      <label class="bh-audio"><input id="bh-audio-enabled" type="checkbox" checked>Play greeting / announcement audio</label>
+      <span class="bh-meta">Dryer preview: Home Assistant event, chime, spoken announcement</span>
+    </section>
+  </div>
+        <audio id="bh-hello-audio" preload="none" src="assets/bench-head/hello.mp3"></audio>
+        <audio id="bh-chime-audio" preload="none" src="assets/bench-head/dryer.mp3"></audio>
+      </div>
+    </div>
+    <p class="bh-note">Bench Head runs on the same board that ships in every Bench 42 solution. Its printable design files will be free; launch details are coming.</p>
+  </div>
+</section>
+
 <!-- TWO HOUSES -->
 <section>
   <div class="container">
@@ -362,8 +417,8 @@
   <div class="container">
     <h2>Four steps to a house that comes alive.</h2>
     <div class="steps">
-      <div><h3>Pick your character's solution</h3><p>Each solution is made for one character, so the outputs match the build.</p></div>
-      <div><h3>Plug it in</h3><p>Servos, light and speaker plug straight into one solution. 12 V in, and it's ready.</p></div>
+      <div><h3>Pick your character's solution</h3><p>Every solution runs on the same board, the B42-VC2E, set up for your character's build.</p></div>
+      <div><h3>Plug it in</h3><p>Servos, light and speaker plug straight into one solution. Add power, and it's ready.</p></div>
       <div><h3>Say hello</h3><p>Join your Wi-Fi, press one button, and watch it look up for the first time.</p></div>
       <div><h3>Give it a job</h3><p>Connect Home Assistant and choose what it announces. It's off the shelf for good.</p></div>
     </div>
@@ -390,7 +445,7 @@
     <h2>Pick the character you're building.</h2>
     <div class="grid">
       <a class="card char-card" href="pit-board.html">
-        <span><span class="tag">Coming December 8</span></span>
+        <span><span class="tag">Coming January 1, 2027</span></span>
         <span class="board">Bench 42 for Pit</span>
         <p>Head, neck, hip and arm motion, glowing eyes and sound. Tested by hand. $119.</p>
         <span class="go">See the solution</span>
@@ -439,5 +494,6 @@
 </footer>
 
 <script src="theme.js"></script>
+<script src="assets/bench-head/demo.js" defer></script>
 </body>
 </html>
