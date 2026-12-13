@@ -143,7 +143,31 @@
     .proof li { background: var(--bg); padding: 1.1rem 1.25rem; color: #9a9a9a; font-size: 0.92rem; }
     .proof li b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 0.3rem; }
     .tonight .closer { max-width: 640px; color: var(--text); font-size: 1.05rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; }
-  </style>
+      /* One-board solution, tiers, who, FAQ (2026-12-13) */
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; background: var(--line); border: 1.5px solid var(--line); margin-bottom: 1rem; }
+    .tier { background: var(--bg); padding: 1.9rem 1.75rem; display: flex; flex-direction: column; }
+    .tier.pick { background: #050a14; outline: 2px solid var(--accent); outline-offset: -2px; }
+    .tier .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0.4rem 0 0.2rem; }
+    .tier .amt { font-family: var(--font-display); font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 0.4rem 0 0.1rem; }
+    .tier .per { color: var(--faint); font-size: 0.85rem; margin-bottom: 1rem; }
+    .tier .list { margin-bottom: 1.25rem; flex: 1; }
+    .tier .btn { align-self: flex-start; }
+    .tiers-note { color: var(--faint); font-size: 0.85rem; margin-bottom: 3rem; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .two h3 { font-family: var(--font-display); font-size: 1rem; color: var(--muted); margin-bottom: 0.75rem; }
+    @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 2rem; } }
+    .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5px; background: var(--line); border: 1.5px solid var(--line); }
+    .who .card h3 { font-size: 1.02rem; }
+    .who-note { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; max-width: 720px; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; max-width: 820px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; min-height: 44px; align-items: center; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-family: var(--font-display); font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p { color: var(--muted); margin-top: 0.6rem; max-width: 720px; }
+    [data-theme="light"] .tier { background: var(--panel); }
+    [data-theme="light"] .tier.pick { background: var(--tint); }
+</style>
 </head>
 <body>
 
@@ -162,7 +186,8 @@
     <nav>
       <a href="#story">Our story</a>
       <a href="#bench-head"><span class="nav-long">Meet </span>Bench Head</a>
-      <a href="#characters" class="opt-sm">Characters</a>
+      <a href="#solution" class="opt-sm">The solution</a>
+      <a href="#faq" class="opt">FAQ</a>
       <a href="#how" class="opt">How it works</a>
       <a href="#contact" class="opt">Contact</a>
       <button type="button" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -183,7 +208,7 @@
       <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#3A8EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Home Assistant</span>
     </div>
     <div class="ctas">
-      <a href="#characters" class="btn solid">Find your character</a>
+      <a href="#solution" class="btn solid">See the solution</a>
       <a href="mailto:info@bench42.com?subject=Notify%20me%20when%20Bench%2042%20launches" class="btn">Notify me at launch</a>
     </div>
     </div>
@@ -372,11 +397,11 @@
     <div class="script">
       <span class="cue">Cue: garage door open 47 min</span>
       <div class="line"><span class="who">The one on the bookshelf</span><span class="say">The garage door is open.</span></div>
-      <div class="line"><span class="who">Pit</span><span class="say chirp">[three urgent chirps]</span></div>
+      <div class="line"><span class="who">The little one</span><span class="say chirp">[three urgent chirps]</span></div>
       <div class="line"><span class="who">The one on the bookshelf</span><span class="say">Forty-seven minutes.</span></div>
-      <div class="line"><span class="who">Pit</span><span class="say chirp">[a long, low, disappointed warble]</span></div>
+      <div class="line"><span class="who">The little one</span><span class="say chirp">[a long, low, disappointed warble]</span></div>
       <div class="line"><span class="who">The one on the bookshelf</span><span class="say">Should we tell someone?</span></div>
-      <div class="line"><span class="who">Pit</span><span class="say chirp">[one short chirp. Turns slowly toward you.]</span></div>
+      <div class="line"><span class="who">The little one</span><span class="say chirp">[one short chirp. Turns slowly toward you.]</span></div>
       <div class="line"><span class="who">The one on the bookshelf</span><span class="say">He says we are telling someone.</span></div>
     </div>
     <p class="lead" style="margin-top:2rem">Every alert your home sends is a cue. Your characters take it from there: one line or a whole scene. Talkers talk; chirpers chirp, and everyone in the room knows exactly what they meant. Swap skits with other builders in the Skit Library, opening in January.</p>
@@ -417,7 +442,7 @@
   <div class="container">
     <h2>Four steps to a house that comes alive.</h2>
     <div class="steps">
-      <div><h3>Pick your character's solution</h3><p>Every solution runs on the same board, the B42-VC2E, set up for your character's build.</p></div>
+      <div><h3>Get the solution</h3><p>The Bench 42 Animatronics Solution: one hand-tested board with every lead, a starter speaker and lever connectors in the box.</p></div>
       <div><h3>Plug it in</h3><p>Servos, light and speaker plug straight into one solution. Add power, and it's ready.</p></div>
       <div><h3>Say hello</h3><p>Join your Wi-Fi, press one button, and watch it look up for the first time.</p></div>
       <div><h3>Give it a job</h3><p>Connect Home Assistant and choose what it announces. It's off the shelf for good.</p></div>
@@ -439,24 +464,122 @@
   </div>
 </section>
 
-<!-- CHARACTERS -->
-<section id="characters">
+<!-- THE SOLUTION -->
+<section id="solution">
   <div class="container">
-    <h2>Pick the character you're building.</h2>
-    <p class="lead">Every Bench 42 solution runs on the same hand-tested board, the B42-VC2E. Your character's firmware and leads make it yours.</p>
-    <div class="grid">
-      <a class="card char-card" href="pit-board.html">
+    <h2>The Bench 42 Animatronics Solution.</h2>
+    <p class="lead">One hand-tested board for every character you build: up to four servos, glowing eyes and sound, set up from your phone. Start with the solution, or wait for the kit that brings the servos and lights too.</p>
+    <div class="tiers">
+      <div class="tier pick">
         <span><span class="tag">Coming January 1, 2027</span></span>
-        <span class="board">Bench 42 for Pit</span>
-        <p>Head, neck, hip and arm motion, glowing eyes and sound. Tested by hand. $119.</p>
-        <span class="go">See the solution</span>
-      </a>
-      <div class="card char-card later">
-        <span><span class="tag soon">Later</span></span>
-        <span class="board">On the bench</span>
-        <p>More characters are in testing now on the same board. Each solution ships only after it has run in our own builds.</p>
+        <p class="name">Animatronics Solution</p>
+        <p class="amt">$119</p>
+        <p class="per">Start here.</p>
+        <ul class="list">
+          <li>The B42-VC2E board, tested by hand</li>
+          <li>Starter speaker, ready to plug in</li>
+          <li>Every lead, plus lever connectors for no-solder wiring</li>
+          <li>Mounting set, cable ties, quick-start card</li>
+        </ul>
+        <a class="btn solid" href="mailto:info@bench42.com?subject=Notify%20me%3A%20Bench%2042%20Animatronics%20Solution">Notify me at launch</a>
+      </div>
+      <div class="tier">
+        <span><span class="tag soon">Coming soon</span></span>
+        <p class="name">Starter Kit</p>
+        <p class="amt">$199</p>
+        <p class="per">Open the box and build tonight.</p>
+        <ul class="list">
+          <li>Everything in the Animatronics Solution</li>
+          <li>Four servos: two standard, two micro</li>
+          <li>Two 7-LED eye jewels</li>
+          <li>12 V, 5 A power supply</li>
+        </ul>
+        <a class="btn" href="mailto:info@bench42.com?subject=Notify%20me%3A%20Bench%2042%20Starter%20Kit">Notify me</a>
+      </div>
+      <div class="tier">
+        <span><span class="tag soon">Coming soon</span></span>
+        <p class="name">Cast Pack</p>
+        <p class="amt">$329</p>
+        <p class="per">Three solutions for a shelf full of characters.</p>
+        <ul class="list">
+          <li>Three Animatronics Solutions</li>
+          <li>One for each character in the scene</li>
+          <li>Skits with the whole cast through Home Assistant</li>
+        </ul>
+        <a class="btn" href="mailto:info@bench42.com?subject=Notify%20me%3A%20Bench%2042%20Cast%20Pack">Notify me</a>
       </div>
     </div>
+    <p class="tiers-note">Prices in US dollars. Ships from Florida, US only for now.</p>
+
+    <div class="two" id="in-the-box">
+      <div>
+        <h3>In the box</h3>
+        <ul class="list">
+          <li>Bench 42 board (B42-VC2E), tested by hand</li>
+          <li>Starter speaker, ready to plug in</li>
+          <li>12 V barrel adapter and XT30 power lead</li>
+          <li>Speaker lead, eye light lead and four servo extension leads</li>
+          <li>Eight lever connectors, so every lead joins your wiring with no soldering</li>
+          <li>Mounting set (four M3 standoffs, nuts and screws) and cable ties</li>
+          <li>Quick-start card, recommended parts list and your board's test card</li>
+        </ul>
+        <h3 style="margin-top:2rem">You supply</h3>
+        <ul class="list dim">
+          <li>12 V, 5 A power supply with a 5.5 × 2.1 mm plug</li>
+          <li>Up to four servos rated from 4.8 V (we list the ones running in our builds)</li>
+          <li>WS2812-compatible eye LEDs, for example two Adafruit NeoPixel Jewels</li>
+          <li>The character you built</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Specs</h3>
+        <table class="specs">
+          <tr><th>Board</th><td>B42-VC2E, the board under every Bench 42 solution</td></tr>
+          <tr><th>Board size</th><td>64 × 50 mm, four M3 mounting holes 57 × 43 mm apart</td></tr>
+          <tr><th>Power in</th><td>9 to 24 V DC (12 V supply recommended), XT30 plug</td></tr>
+          <tr><th>Protection</th><td>Reverse polarity and a resettable fuse</td></tr>
+          <tr><th>Servo outputs</th><td>4, travel set from your phone</td></tr>
+          <tr><th>Servo power</th><td>Dedicated 5 V, 5 A supply</td></tr>
+          <tr><th>Light</th><td>1 buffered WS2812-compatible output, up to 32 LEDs</td></tr>
+          <tr><th>Sound</th><td>Built-in amplifier; short clips stored on the board, any sound or voice from Home Assistant</td></tr>
+          <tr><th>Wireless</th><td>Wi-Fi</td></tr>
+          <tr><th>Expansion</th><td>Qwiic (I2C) connector, USB-C for updates</td></tr>
+          <tr><th>Software</th><td>ESPHome, Home Assistant</td></tr>
+        </table>
+        <p class="tiers-note" style="margin:1rem 0 0">Firmware is in final testing before launch. Details may change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section id="who">
+  <div class="container">
+    <h2>Who is this for?</h2>
+    <div class="who">
+      <div class="card"><h3>You built a character</h3><p>You printed it, painted it and put it on the shelf. Now it turns, glows and speaks, and it's the first thing guests ask about.</p></div>
+      <div class="card"><h3>You run a smart home</h3><p>Home Assistant already knows when the laundry's done. Now your characters announce it, in their own voices, as a skit.</p></div>
+      <div class="card"><h3>You like a clean build</h3><p>Real connectors, protected power and lever connectors for your wiring. Plug in, power up and get back to the fun part.</p></div>
+      <div class="card"><h3>You make props and haunts</h3><p>A skull that greets the doorbell. A pumpkin that warns about the garage. Any prop with servos, lights and a speaker can join the show.</p></div>
+    </div>
+    <p class="who-note">You'll be right at home if you can plug in connectors and join a Wi-Fi network. Home Assistant is optional, and you can add it whenever you're ready.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <h2>Questions builders ask.</h2>
+    <details><summary>Do I need Home Assistant?</summary><p>No. Your character works on its own, with its own web page on your phone for hello, servos, lights, sounds and volume. Home Assistant adds the notifications and skits.</p></details>
+    <details><summary>Will it fit the character I'm building?</summary><p>If your build uses up to four hobby servos, WS2812 eye LEDs and a speaker, yes. The board is 64 × 50 mm with four M3 holes 57 × 43 mm apart, and you set each servo's travel from your phone.</p></details>
+    <details><summary>Do I need to solder?</summary><p>No. Servos, eyes, speaker and power all plug in. Lever connectors in the box join the leads to your own wiring.</p></details>
+    <details><summary>What power supply should I use?</summary><p>A UL-listed 12 V supply rated 5 A, with a 5.5 × 2.1 mm barrel plug. The adapter in the box plugs it straight in.</p></details>
+    <details><summary>Which servos work best?</summary><p>Servos rated from 4.8 V, since the board feeds them 5 V. MG90S micro servos and MG996R standard servos run in our own builds. The recommended parts list in the box has the details.</p></details>
+    <details><summary>Can it play sounds without the internet?</summary><p>Yes. Short clips live on the board, and it runs on your own Wi-Fi with no account and no cloud. Longer sounds and voices play from Home Assistant on your network.</p></details>
+    <details><summary>Can I use my own speaker?</summary><p>Yes. Any 4 to 8 Ω speaker rated 3 W or more plugs into the speaker lead.</p></details>
+    <details><summary>Can my characters have their own voices?</summary><p>Yes, through Home Assistant and an AI voice service such as ElevenLabs. Those services are separate paid subscriptions, not included and not affiliated with Bench 42.</p></details>
+    <details><summary>Can I use it in more than one character?</summary><p>Yes. Every Bench 42 solution runs on the same board, and ready-made setups for more characters are on the way.</p></details>
+    <details><summary>Where do you ship, and what about returns?</summary><p>We ship from Florida to the US for now. Full return and warranty terms will be posted before launch. Questions? Email info@bench42.com and a real person on the bench answers.</p></details>
   </div>
 </section>
 
