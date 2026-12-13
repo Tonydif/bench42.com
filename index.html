@@ -544,7 +544,7 @@
           <tr><th>Light</th><td>1 buffered WS2812-compatible output, up to 32 LEDs</td></tr>
           <tr><th>Sound</th><td>Built-in amplifier; short clips stored on the board, any sound or voice from Home Assistant</td></tr>
           <tr><th>Wireless</th><td>Wi-Fi</td></tr>
-          <tr><th>Expansion</th><td>Qwiic (I2C) connector, USB-C for updates</td></tr>
+          <tr><th>Expansion</th><td>Qwiic (I2C) connector, plus AUX pads with 3 spare GPIO, 3.3 V, 5 V and ground for builders who solder a header. USB-C for updates</td></tr>
           <tr><th>Software</th><td>ESPHome, Home Assistant</td></tr>
         </table>
         <p class="tiers-note" style="margin:1rem 0 0">Firmware is in final testing before launch. Details may change.</p>
@@ -573,7 +573,7 @@
     <h2>Questions builders ask.</h2>
     <details><summary>Do I need Home Assistant?</summary><p>No. Your character works on its own, with its own web page on your phone for hello, servos, lights, sounds and volume. Home Assistant adds the notifications and skits.</p></details>
     <details><summary>Will it fit the character I'm building?</summary><p>If your build uses up to four hobby servos, WS2812 eye LEDs and a speaker, yes. The board is 64 × 50 mm with four M3 holes 57 × 43 mm apart, and you set each servo's travel from your phone.</p></details>
-    <details><summary>Do I need to solder?</summary><p>No. Servos, eyes, speaker and power all plug in. Lever connectors in the box join the leads to your own wiring.</p></details>
+    <details><summary>Do I need to solder?</summary><p>No. Servos, eyes, speaker and power all plug in. Lever connectors in the box join the leads to your own wiring. The only solder job is optional: a header on the AUX pads, if you want extra sensors or buttons.</p></details>
     <details><summary>What power supply should I use?</summary><p>A UL-listed 12 V supply rated 5 A, with a 5.5 × 2.1 mm barrel plug. The adapter in the box plugs it straight in.</p></details>
     <details><summary>Which servos work best?</summary><p>Servos rated from 4.8 V, since the board feeds them 5 V. MG90S micro servos and MG996R standard servos run in our own builds. The recommended parts list in the box has the details.</p></details>
     <details><summary>Can it play sounds without the internet?</summary><p>Yes. Short clips live on the board, and it runs on your own Wi-Fi with no account and no cloud. Longer sounds and voices play from Home Assistant on your network.</p></details>
