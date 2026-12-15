@@ -539,7 +539,7 @@
           <tr><th>Power in</th><td>9 to 24 V DC (12 V supply recommended), XT30 plug</td></tr>
           <tr><th>Protection</th><td>Reverse polarity and a resettable fuse</td></tr>
           <tr><th>Servo outputs</th><td>4, travel set from your phone</td></tr>
-          <tr><th>Servo power</th><td>Dedicated 5 V, 5 A supply</td></tr>
+          <tr><th>Servo power</th><td>Dedicated 5 V, 5 A supply for servos and eye LEDs, with built-in smoothing at the servo connectors</td></tr>
           <tr><th>Light</th><td>1 buffered WS2812-compatible output, up to 32 LEDs</td></tr>
           <tr><th>Sound</th><td>Built-in amplifier; short clips stored on the board, any sound or voice from Home Assistant</td></tr>
           <tr><th>Wireless</th><td>Wi-Fi</td></tr>
@@ -575,6 +575,8 @@
     <details><summary>Do I need to solder?</summary><p>No. Servos, eyes, speaker and power all plug in. Lever connectors in the box join the leads to your own wiring. The only solder job is optional: a header on the AUX pads, if you want extra sensors or buttons.</p></details>
     <details><summary>What power supply should I use?</summary><p>A UL-listed 12 V supply rated 5 A, with a 5.5 × 2.1 mm barrel plug. The adapter in the box plugs it straight in.</p></details>
     <details><summary>Which servos work best?</summary><p>Servos rated from 4.8 V, since the board feeds them 5 V. MG90S micro servos and MG996R standard servos run in our own builds. The recommended parts list in the box has the details.</p></details>
+    <details><summary>How many servos can it run?</summary><p>Four servos plus the eye LEDs, straight from the box with nothing extra to add. It runs our own life-size 3D-printed characters today: heads that turn, nod and look around on standard servos (MG996R class), with micro servos (MG90S class) for the eyes. Built-in smoothing at the servo connectors keeps motion steady when several servos start together. Use the leads in the box, or your own servo wiring up to about 50 cm. The four-standard-servo figure is rated and gets confirmed on our test rig before launch.</p></details>
+    <details><summary>What if my servos need more power?</summary><p>The servo connectors share a 5 V, 5 A supply. To check a servo, look for its stall current on the spec sheet. That's the most it pulls when it starts or strains. Servos up to about 2.5 A stall, like the MG996R class, run straight from the box. Many giant servos (25 kg and up) and high-voltage servos rated 6 to 8.4 V pull more than that, or want more voltage than 5 V. Those need their own servo power supply, so the solution isn't the right fit for them yet. Not sure about yours? Email us the model and we'll tell you straight.</p><p>Either way, keep each joint light enough that its servo moves it freely. A servo straining against a stop pulls its full stall current the whole time.</p></details>
     <details><summary>Can it play sounds without the internet?</summary><p>Yes. Short clips live on the board, and it runs on your own Wi-Fi with no account and no cloud. Longer sounds and voices play from Home Assistant on your network.</p></details>
     <details><summary>Can I use my own speaker?</summary><p>Yes. Any 4 to 8 Ω speaker rated 3 W or more plugs into the speaker lead.</p></details>
     <details><summary>Can my characters have their own voices?</summary><p>Yes, through Home Assistant and an AI voice service such as ElevenLabs. Those services are separate paid subscriptions, not included and not affiliated with Bench 42.</p></details>
